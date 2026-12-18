@@ -1,0 +1,19 @@
+.network-canvas-shell { position: absolute; inset: 0; overflow: hidden; }
+.network-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.network-canvas.is-dragging { cursor: grabbing; }
+.network-map-controls { position: absolute; z-index: 3; top: 16px; right: 16px; display: flex; align-items: center; gap: 5px; padding: 5px; border: 1px solid rgba(148, 181, 204, .18); border-radius: 11px; background: rgba(8, 20, 32, .88); box-shadow: 0 8px 24px rgba(0, 0, 0, .22); backdrop-filter: blur(12px); }
+.network-map-controls button { display: grid; place-items: center; min-width: 32px; height: 30px; padding: 0 8px; border: 0; border-radius: 7px; color: #e7f2f8; background: rgba(127, 170, 197, .12); font: inherit; font-size: 19px; line-height: 1; cursor: pointer; transition: background 160ms ease, color 160ms ease; }
+.network-map-controls button:hover { color: #ffc77b; background: rgba(127, 170, 197, .24); }
+.network-map-controls button:focus-visible { outline: 2px solid #ffc77b; outline-offset: 2px; }
+.network-map-controls .network-map-reset { min-width: 48px; font-size: 11px; font-weight: 650; }
+.network-map-zoom-level { min-width: 43px; color: #a9bdcb; font-size: 10px; text-align: center; font-variant-numeric: tabular-nums; }
+.network-map-hint { position: absolute; z-index: 2; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 6px 10px; border: 1px solid rgba(148, 181, 204, .12); border-radius: 20px; color: rgba(195, 214, 226, .7); background: rgba(8, 20, 32, .72); font-size: 10px; letter-spacing: .02em; pointer-events: none; white-space: nowrap; }
+@media (max-width: 600px) { .network-map-controls { top: 10px; right: 10px; } .network-map-hint { bottom: 9px; font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .network-map-controls button { transition: none; } }
+.network-mode-controls { position: absolute; z-index: 4; top: 14px; left: 14px; display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(139,190,221,.2); border-radius: 9px; background: rgba(8,20,31,.88); backdrop-filter: blur(8px); }
+.network-mode-controls button { border: 0; border-radius: 6px; padding: 7px 10px; color: #a9c1d1; background: transparent; font: inherit; font-size: 12px; cursor: pointer; transition: background .16s ease, color .16s ease; }
+.network-mode-controls button:hover { color: #fff; background: rgba(124,200,232,.12); }
+.network-mode-controls button.is-active { color: #10202b; background: #ffbf70; font-weight: 700; }
+.network-mode-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 560px) { .network-mode-controls { top: 10px; left: 10px; } .network-mode-controls button { padding: 6px 7px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .network-mode-controls button { transition: none; } }

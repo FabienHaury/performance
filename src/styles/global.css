@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+:root { font-family: 'DM Sans', system-ui, sans-serif; color: #eaf1f5; background: #081521; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --ink: #edf3f6; --muted: #9aabba; --gold: #f4c27b; --gold-dark: #d7a65f; --line: rgba(157, 184, 201, .16); --display: 'Playfair Display', Georgia, serif; --mono: 'DM Mono', monospace; }
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; background: #081521; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, a { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid #f4c27b; outline-offset: 3px; }
+::selection { color: #081521; background: #f4c27b; }

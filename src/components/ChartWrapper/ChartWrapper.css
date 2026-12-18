@@ -1,0 +1,19 @@
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 360px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #14283a 0%, #091521 72%);
+  border: 1px solid rgba(132, 174, 202, .16);
+  border-radius: 18px;
+}
+.chart-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #8ca5b9;
+  font-size: .9rem;
+}
