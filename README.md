@@ -1,3 +1,4 @@
+
 # Airline Atlas
 
 An interactive visualization of the global airport network. Airline Atlas turns the OpenFlights airport and route datasets into a force-directed network rendered on an HTML Canvas. Explore airport connectivity, identify major hubs, select routes through the network, and inspect the great-circle distance covered by a selected path.
@@ -76,31 +77,30 @@ The calculation is implemented in [`src/utils/distance.js`](src/utils/distance.j
 
 For two points on a sphere, define:
 
-- \(\phi_1\), \(\phi_2\): latitudes of the first and second airports, in radians.
-- \(\lambda_1\), \(\lambda_2\): longitudes of the first and second airports, in radians.
-- \(\Delta\phi = \phi_2 - \phi_1\).
-- \(\Delta\lambda = \lambda_2 - \lambda_1\).
-- \(R\): mean Earth radius, set here to **6,371.0088 km**.
+1. **φ₁, φ₂**: latitudes of the first and second airports, in radians.
+2. **λ₁, λ₂**: longitudes of the first and second airports, in radians.
+3. **Δφ = φ₂ − φ₁**: difference between the two latitudes.
+4. **Δλ = λ₂ − λ₁**: difference between the two longitudes.
+5. **R**: mean Earth radius, set here to **6,371.0088 km**.
 
 First calculate the Haversine term:
 
-\[
-a = \sin^2\left(\frac{\Delta\phi}{2}\right)
-  + \cos(\phi_1)\cos(\phi_2)
-    \sin^2\left(\frac{\Delta\lambda}{2}\right)
-\]
+```text
+a = sin²(Δφ / 2)
+  + cos(φ₁) × cos(φ₂) × sin²(Δλ / 2)
+```
 
-Then calculate the central angle \(c\):
+Then calculate the central angle:
 
-\[
-c = 2\operatorname{atan2}\left(\sqrt{a},\sqrt{1-a}\right)
-\]
+```text
+c = 2 × atan2(√a, √(1 − a))
+```
 
-Finally, the great-circle distance is:
+Finally, calculate the great-circle distance:
 
-\[
-\boxed{d = R \cdot c}
-\]
+```text
+d = R × c
+```
 
 The result is a distance in kilometres because the Earth radius is expressed in kilometres. The implementation converts the input coordinates from degrees to radians before applying the formula.
 
@@ -108,15 +108,15 @@ The result is a distance in kilometres because the Earth radius is expressed in 
 
 A selected path is an ordered list of airport IDs:
 
-\[
-P = [v_0, v_1, \ldots, v_n]
-\]
+```text
+P = [v₀, v₁, ..., vₙ]
+```
 
 The total path distance is the sum of the great-circle distances of each consecutive leg:
 
-\[
-\boxed{D(P) = \sum_{i=0}^{n-1} d(v_i, v_{i+1})}
-\]
+```text
+D(P) = Σ d(vᵢ, vᵢ₊₁), for i = 0 to n − 1
+```
 
 In other words, the application calculates the distance from the first airport to the second, adds the distance from the second to the third, and continues until the final airport. The tooltip displays this accumulated total in kilometres.
 
